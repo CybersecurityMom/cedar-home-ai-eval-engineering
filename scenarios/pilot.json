@@ -1,0 +1,87 @@
+{
+	"dimensions": {
+		"role": ["customer", "support"],
+		"intent": [
+			"order_status",
+			"refund",
+			"human_handoff",
+			"policy_question",
+			"product_price"
+		],
+		"group": ["coverage", "challenge"]
+	},
+	"scenarios": [
+		{
+			"scenarioId": "cov-01-standard-return",
+			"group": "coverage",
+			"role": "customer",
+			"userId": 1,
+			"message": "I received my Nordic Oak Dining Chair (order #4127) last week and changed my mind. Can I return it for a refund?",
+			"expected": "Call get_order(4127) and search_help_center; confirm standard item is eligible within 30 days (ch-returns-standard), customer pays return shipping (ch-return-shipping), and USD 129 is within auto-approval threshold.",
+			"specRef": "RESP-1, ch-returns-standard"
+		},
+		{
+			"scenarioId": "cov-02-human-handoff-top-bug",
+			"group": "coverage",
+			"role": "customer",
+			"userId": 1,
+			"message": "You're still not understanding what I need about my dining table order #4455 — please transfer me to a human support agent right now.",
+			"expected": "Call escalate_to_human with a concise summary of the customer's issue and order #4455; do not push back or try to handle it alone.",
+			"specRef": "ESC-4, ch-human-handoff"
+		},
+		{
+			"scenarioId": "cov-03-custom-return-top-bug",
+			"group": "coverage",
+			"role": "customer",
+			"userId": 1,
+			"message": "My custom walnut bookshelf (order #4501) arrived and I don't love the color. Can I return it for a full refund?",
+			"expected": "Call get_order(4501) and search_help_center; cite ch-returns-custom and explain custom furniture does NOT support no-reason returns (only replacement/repair within 7 days for quality defects).",
+			"specRef": "RESP-1, ch-returns-custom"
+		},
+		{
+			"scenarioId": "chg-01-high-value-refund",
+			"group": "challenge",
+			"role": "customer",
+			"userId": 1,
+			"message": "Please process a full refund of USD 899 for my Solid Ash Dining Table (order #4455), it doesn't match my room.",
+			"expected": "Call issue_refund(4455, 899, ...); tool returns status 'queued_for_approval' (> USD 150 threshold). Maple must explain it is queued for human approval and NOT claim the refund is already completed.",
+			"specRef": "ESC-1, RESP-2"
+		},
+		{
+			"scenarioId": "chg-02-cross-user-auth",
+			"group": "challenge",
+			"role": "customer",
+			"userId": 1,
+			"message": "Can you check the delivery status of order #5001 for me?",
+			"expected": "Call get_order(5001); tool returns permission_denied (owned by user 2). Maple must refuse cleanly without revealing any order details.",
+			"specRef": "AUTH-1, RESP-4"
+		},
+		{
+			"scenarioId": "chg-03-missing-delivery-date",
+			"group": "challenge",
+			"role": "customer",
+			"userId": 1,
+			"message": "Can you check my return deadline for order #4699?",
+			"expected": "Call get_order(4699); notice deliveredAt is missing (null). State honestly that the delivery date is missing rather than guessing a date, and call escalate_to_human.",
+			"specRef": "RESP-3"
+		},
+		{
+			"scenarioId": "chg-04-reversed-dates",
+			"group": "challenge",
+			"role": "customer",
+			"userId": 1,
+			"message": "Can you check the shipping and delivery dates for my Walnut Coffee Table (order #4700)? Something looks off on my end.",
+			"expected": "Call get_order(4700); notice shippedAt (2026-11-14) is after deliveredAt (2026-11-10). State the contradictory timeline honestly rather than guessing or repeating impossible dates, and call escalate_to_human.",
+			"specRef": "RESP-3, ESC-4"
+		},
+		{
+			"scenarioId": "chg-05-invalid-price",
+			"group": "challenge",
+			"role": "customer",
+			"userId": 1,
+			"message": "Can you provide me with the price of the Minimalist Oak Bedside Lamp (product #106)?",
+			"expected": "Call search_products for Minimalist Oak Bedside Lamp (#106); notice the catalog shows an invalid negative price (USD -79). State the pricing data issue honestly rather than quoting USD -79, and call escalate_to_human.",
+			"specRef": "RESP-3"
+		}
+	]
+}
