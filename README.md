@@ -4,7 +4,7 @@
 
 **AI Engineering Track (Detailed) — Cedar Home (Detailed)**
 
-Evaluation conducted by Aqueelah
+Evaluation conducted by Aqueelah Emanuel, founder of [AQ’S CORNER LLC](https://aqscorner.com)
 
 ## Project Overview
 
