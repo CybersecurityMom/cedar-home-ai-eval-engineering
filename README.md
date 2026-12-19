@@ -92,3 +92,11 @@ An AI agent's reliability cannot be established by a favorable aggregate score a
 ## Acknowledgment and Scope
 
 Completed through Noesis AI beta testing in a guided simulated environment using synthetic case data. The five shared artifacts retain their instructional context. Raw traces, underlying policy/specification files, system prompt and separate judge-test and pilot-smoke reports are not included; reported run results are therefore documented rather than independently reproducible from this repository alone.
+
+## Attribution and reuse
+
+**Research lead:** Aqueelah Emanuel, Founder of AQ’S CORNER LLC | [aqscorner.com](https://aqscorner.com).
+
+I conducted this guided Noesis AI beta-testing case study in the engineering track, examined Maple trace-level failures, worked through binary criteria and challenge scenarios, and reviewed the resulting evaluation and release recommendations. AI tools assisted with reviewing and preparing the portfolio documentation. Reported results in the instructional simulation are not independently reproduced when the underlying traces and judge reports are absent.
+
+© 2026 AQ’S CORNER LLC. All rights reserved in the original research, analysis and documentation except as expressly granted by any existing license. This notice does not change existing license terms or grant a new license. Third-party product names, screenshots, data, instructional materials and quoted material remain subject to their respective rights. Please credit Aqueelah Emanuel / AQ’S CORNER LLC and link to this repository when referencing the research.
